@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f0e6;
+  --ink: #1f1b16;
+  --card: #fff8ef;
+  --accent: #0f7b6c;
+  --accent-2: #de4f2a;
+  --muted: #74695e;
+  --line: #d8c8b5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 20%, #fff5d9 0%, transparent 35%),
+    radial-gradient(circle at 90% 0%, #d8ebe8 0%, transparent 30%),
+    linear-gradient(180deg, #f6f0e6 0%, #f2e4cf 100%);
+  font-family: var(--font-display), serif;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+.app-shell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgb(62 42 20 / 18%);
+}
+
+.kpi {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #fff5e8 0%, #f3ebe3 100%);
+}
+
+.label {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.text-input,
+.select-input {
+  border: 1px solid var(--line);
+  background-color: #fffdf8;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: white;
+  border-radius: 0.7rem;
+  padding: 0.62rem 1rem;
+  font-family: var(--font-mono), monospace;
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.62rem 1rem;
+  font-family: var(--font-mono), monospace;
+  background: #fff9f2;
+}
+
+.alert-box {
+  border-left: 4px solid var(--accent-2);
+  background: #fff1e8;
+  border-radius: 0.7rem;
+  padding: 0.8rem 0.9rem;
 }
